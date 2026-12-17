@@ -74,11 +74,26 @@ export function formatAgentError(error: unknown): { code: string; message: strin
     };
   }
 
-  if (status === 403 || rawMessage.toLowerCase().includes("agent preset")) {
+  if (status === 403) {
+    if (rawMessage.toLowerCase().includes("account is locked")) {
+      return {
+        code: "account_locked",
+        message:
+          "Your fal.ai account is locked. Add credits or verify billing at fal.ai/dashboard/billing to unlock API access.",
+        status: 403,
+      };
+    }
+    if (rawMessage.toLowerCase().includes("agent preset")) {
+      return {
+        code: "forbidden_key_preset",
+        message:
+          "Your FAL_KEY does not have AGENT permissions. Create a key with Agent / Full access permissions at fal.ai/dashboard/keys and update FAL_KEY.",
+        status: 403,
+      };
+    }
     return {
-      code: "forbidden_key_preset",
-      message:
-        "Your FAL_KEY does not have AGENT permissions. Create a new key with the AGENT permission preset at fal.ai/dashboard/keys and update FAL_KEY.",
+      code: "forbidden",
+      message: rawMessage,
       status: 403,
     };
   }

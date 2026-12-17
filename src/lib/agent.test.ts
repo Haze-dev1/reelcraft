@@ -63,6 +63,16 @@ describe("agent helpers", () => {
     });
     expect(formatted.status).toBe(403);
     expect(formatted.code).toBe("forbidden_key_preset");
-    expect(formatted.message).toContain("AGENT permission preset");
+    expect(formatted.message).toContain("AGENT permissions");
+  });
+
+  it("formats 403 account locked errors cleanly", () => {
+    const formatted = formatAgentError({
+      status: 403,
+      message: "Account is locked",
+    });
+    expect(formatted.status).toBe(403);
+    expect(formatted.code).toBe("account_locked");
+    expect(formatted.message).toContain("fal.ai/dashboard/billing");
   });
 });
