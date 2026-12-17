@@ -2,8 +2,6 @@
 
 An AI creative agent chat web app where you describe what you want in plain English, and an agent powered by the **fal Agent SDK** generates and edits images and videos inline.
 
-**Live demo:** *(add Vercel URL after deployment)*
-
 ---
 
 ## Version 1 (Shipped)
@@ -36,7 +34,7 @@ An AI creative agent chat web app where you describe what you want in plain Engl
 
 ### 1. Clone and install
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/Haze-dev1/reelcraft.git
 cd reelcraft
 npm install
 ```
